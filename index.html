@@ -55,6 +55,21 @@ body{font-family:'MadeTommy',sans-serif;background:#fff9da;color:#1a1a1a}
 .tela-box{background:#fff;border:1px solid #e8d8a0;border-radius:14px;padding:2rem}
 .tela-marca{font-family:'BuiltTitling',sans-serif;font-size:24px;font-weight:700;color:#1a0e00;letter-spacing:3px;text-transform:uppercase;margin-bottom:.5rem}
 .tela-slogan{font-family:'MadeTommy',sans-serif;font-size:13px;color:#946f59;font-style:italic;letter-spacing:.5px}
+
+.needs-section{max-width:740px;margin:0 auto;padding:0 1.5rem 6rem}
+.needs-title{font-family:'BuiltTitling',sans-serif;font-size:22px;font-weight:700;color:#1a0e00;letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;padding-top:1rem;border-top:2px solid #f4b100}
+.needs-accordion{border-radius:14px;overflow:hidden;margin-bottom:8px;border:1px solid #e8d8a0;background:#fff}
+.needs-header{display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.2rem;cursor:pointer;user-select:none}
+.needs-header:hover{background:#fffbf0}
+.needs-label{font-size:13px;font-weight:700;color:#3c2600;font-family:'MadeTommy',sans-serif}
+.needs-arrow{font-size:18px;color:#ccc;transition:transform 0.25s}
+.needs-arrow.open{transform:rotate(180deg);color:#f4b100}
+.needs-body{max-height:0;overflow:hidden;transition:max-height 0.35s ease}
+.needs-body.open{max-height:600px}
+.needs-inner{padding:.75rem 1.2rem 1rem;border-top:1px solid #f5efd8}
+.needs-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.needs-list li{font-size:13px;color:#333;font-family:'MadeTommy',sans-serif;display:flex;align-items:center;gap:8px;line-height:1.5}
+.needs-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:#f4b100;flex-shrink:0}
 .footer{text-align:center;padding:2rem;font-size:11px;color:#946f59;font-family:'MadeTommy',sans-serif;letter-spacing:.8px;text-transform:uppercase}
 </style>
 </head>
@@ -77,6 +92,7 @@ body{font-family:'MadeTommy',sans-serif;background:#fff9da;color:#1a1a1a}
 
 <div class="sections" id="accordions"></div>
 
+<div class="needs-section" id="needs"></div>
 <div class="tela-final">
   <div class="tela-box">
     <div class="tela-marca">Be My Guest</div>
@@ -138,6 +154,53 @@ R.forEach((r,i)=>{
   acc.appendChild(header)
   acc.appendChild(body)
   container.appendChild(acc)
+})
+
+const NEEDS=[
+  {label:"🍷 Produtos e props",items:["Vinho (2 taças)",
+    "Rosas para decoração da cama",
+    "Velas",
+    "Anel (Reels 1 — pedido)",
+    "Pipoca, petiscos e bebidas (Reels 2 — feriado)",
+    "Café, manta e outros itens de conforto (Reels 2 e 3)",
+    "Comida para dividir — pipoca ou similar (Reels 4)"]},
+  {label:"👥 Modelos",items:["1 casal (Reels 1, 2 e 4)",
+    "1 ou 2 pessoas para cenas de relaxamento (Reels 2)"]},
+  {label:"📷 Equipamentos",items:["Câmera ou celular com boa resolução",
+    "Tripé",
+    "Iluminação suave — luz quente/aconchegante"]},
+  {label:"🏠 Ambientação",items:["Quarto arrumado com decoração romântica",
+    "Área de piscina (Reels 4 — opção A)",
+    "Sofá/sala organizada para cenas de feriado e filme",
+    "Luz natural ou artificial aconchegante em todos os ambientes"]},
+]
+
+const needsContainer=document.getElementById('needs')
+const needsTitle=document.createElement('div')
+needsTitle.className='needs-title'
+needsTitle.textContent='Vamos precisar de:'
+needsContainer.appendChild(needsTitle)
+
+NEEDS.forEach((n)=>{
+  const wrap=document.createElement('div')
+  wrap.className='needs-accordion'
+  const hdr=document.createElement('div')
+  hdr.className='needs-header'
+  hdr.innerHTML='<span class="needs-label">'+n.label+'</span><span class="needs-arrow">&#9660;</span>'
+  const bdy=document.createElement('div')
+  bdy.className='needs-body'
+  const inner=document.createElement('div')
+  inner.className='needs-inner'
+  inner.innerHTML='<ul class="needs-list">'+n.items.map(it=>'<li>'+it+'</li>').join('')+'</ul>'
+  bdy.appendChild(inner)
+  hdr.onclick=()=>{
+    const isOpen=bdy.classList.contains('open')
+    bdy.classList.toggle('open',!isOpen)
+    hdr.querySelector('.needs-arrow').classList.toggle('open',!isOpen)
+  }
+  wrap.appendChild(hdr)
+  wrap.appendChild(bdy)
+  needsContainer.appendChild(wrap)
 })
 </script>
 </body>
